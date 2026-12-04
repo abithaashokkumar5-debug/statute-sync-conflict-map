@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- **LEXFORGE grounding boundary.** Keep all AI conflict detection and statutory extraction inside `src/lib/lexforge.functions.ts` using `@lovable.dev/ai-gateway` `streamResponse`, and pass every AI result through `validateGroundedCitations` in `src/lib/lexforge-types.ts` before persisting or rendering so unretrieved statutory citations are never displayed.
+- **PDF processing.** Keep PDF text extraction (`unpdf`) and report generation (`jspdf`) dynamically imported inside `src/lib/pdf-utils.ts` so they run only in browser handlers and never bloat or break SSR.
